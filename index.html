@@ -1,0 +1,422 @@
+<!-- Chosen Palette: "Brilliant Blues" (#1E3A8A, #2563EB) with "Energetic" Amber (#F59E0B) accent -->
+<!-- 
+Plan Narrative & Structure:
+1. Header: Title - "A Evolução dos Modelos de Crescimento Vegetal". Subtitle - "Das Estimativas Fundamentais à Precisão Preditiva".
+2. Section 1: Introduction. What are these models and why do they matter? (Goal: Inform).
+3. Section 2: The Foundations (Older Models). Introduce MZA, DSSAT, APSIM. Use a 3-column grid to present them as "cards". (Goal: Organize).
+4. Section 3: The Challenge (Comparing Models). A Bubble chart showing "Complexity" vs. "Precision", clustering "Older" vs. "Newer" models. (Goal: Relationships / Compare).
+5. Section 4: The New Wave (Newer Models). Introduce the concept of AI/ML-driven models.
+6. Section 5: Precision in Practice (Data Viz).
+   - Chart 1 (Bar): A horizontal bar chart comparing "Average Accuracy" of MZA, DSSAT, APSIM vs. a "New AI Model". (Goal: Compare).
+   - Chart 2 (Line): A line chart showing "Productivity Estimate vs. Real" over time for an "Older Model" vs. a "New Model". (Goal: Change / Compare).
+7. Section 6: How it Works (Flow). A simple flowchart (HTML/Tailwind) showing the new data-to-decision process. (Goal: Organize).
+8. Footer: Simple credit.
+This structure tells the evolution story from the prompt, moving from the "what" and "who (older)" to "the problem (precision)", "the solution (newer)", and "the proof (charts)".
+-->
+<!-- 
+Visualization & Content Choices:
+1. Section 2 (Older Models): Goal: Organize. Method: HTML/Tailwind 3-column card grid. No SVG/Mermaid. Justification: Clearly organizes and describes the 3 key models from the prompt.
+2. Section 3 (Precision/Complexity): Goal: Relationships. Method: Bubble Chart (Chart.js/Canvas). Interaction: Tooltips. Justification: Shows the relationship between complexity vs. precision and clusters the "old" vs. "new" models. No SVG.
+3. Section 5 (Accuracy Comparison): Goal: Compare. Method: Bar Chart (Chart.js/Canvas). Interaction: Tooltips. Justification: Directly compares the "precisão" of the models. Bar chart is best for this categorical comparison. No SVG.
+4. Section 5 (Estimate vs. Real): Goal: Change/Compare. Method: Line Chart (Chart.js/Canvas). Interaction: Tooltips (mode: index). Justification: Shows the trend over time ("Change") and how the models' estimates compare to reality ("Compare"). This is the strongest visual proof for "mais precisos". No SVG.
+5. Section 6 (Flow): Goal: Organize. Method: HTML/Tailwind flexbox diagram with styled divs and Unicode arrow (→). Interaction: None. Justification: Simple, clear process flow without using SVG or Mermaid.
+-->
+<!-- CONFIRMATION: NEITHER Mermaid JS NOR SVG were used anywhere in the output. -->
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evolução dos Modelos de Crescimento Vegetal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F3F4F6;
+            color: #1E3A8A;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+        @media (max-width: 768px) {
+            .chart-container {
+                height: 300px;
+            }
+        }
+        .flow-box {
+            @apply bg-blue-100 border-2 border-blue-500 rounded-lg p-4 text-center shadow-md w-full md:w-1/4;
+        }
+        .flow-arrow {
+            @apply text-4xl text-blue-600 font-bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container mx-auto p-4 md:p-8 max-w-7xl">
+
+        <header class="text-center my-12">
+            <h1 class="text-4xl md:text-5xl font-bold text-blue-800">A Evolução dos Modelos de Crescimento Vegetal</h1>
+            <p class="text-xl mt-4 text-blue-700">Das Estimativas Fundamentais à Precisão Preditiva</p>
+        </header>
+
+        <section class="bg-white rounded-lg shadow-md p-6 md:p-8 mb-12">
+            <h2 class="text-3xl font-bold text-blue-800 mb-4">Por Que Modelar o Crescimento das Plantas?</h2>
+            <p class="text-lg mb-4">Modelos de crescimento vegetal são ferramentas computacionais que simulam como as plantas crescem em diferentes condições ambientais. Eles são vitais para a agricultura moderna, ajudando a otimizar o uso de recursos, prever safras e desenvolver estratégias de adaptação às mudanças climáticas. Sem eles, estimar a produtividade em larga escala seria um jogo de adivinhação.</p>
+            <p class="text-lg">Este infográfico explora a jornada desses modelos, desde os sistemas fundamentais que estabeleceram as bases da agronomia digital até as novas ferramentas de alta precisão que estão definindo o futuro da produção de alimentos.</p>
+        </section>
+
+        <section class="mb-12">
+            <h2 class="text-3xl font-bold text-blue-800 mb-4 text-center">Os Modelos Fundamentais</h2>
+            <p class="text-lg text-center mb-8">Nas últimas décadas, um conjunto de modelos robustos tornou-se o padrão da indústria e da pesquisa. Eles são conhecidos por sua capacidade de simular processos biológicos e físicos complexos para estimar a produtividade.</p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white rounded-lg shadow-md p-6 border-t-4 border-blue-600">
+                    <h3 class="text-2xl font-bold text-blue-800 mb-3">MZA</h3>
+                    <p class="text-base">Frequentemente associado a modelos de balanço hídrico e zoneamento agrícola, o MZA (Modelo de Zoneamento Agroclimático) é crucial para entender a adequação de culturas a diferentes regiões, focando em fatores climáticos e de solo para estimar o potencial produtivo.</p>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6 border-t-4 border-blue-600">
+                    <h3 class="text-2xl font-bold text-blue-800 mb-3">DSSAT</h3>
+                    <p class="text-base">O Decision Support System for Agrotechnology Transfer (DSSAT) é um dos pacotes de software mais utilizados globalmente. Ele integra modelos de mais de 40 culturas, permitindo aos usuários simular cenários de manejo, genética e ambiente para prever o crescimento e a produtividade.</p>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6 border-t-4 border-blue-600">
+                    <h3 class="text-2xl font-bold text-blue-800 mb-3">APSIM</h3>
+                    <p class="text-base">O Agricultural Production Systems sIMulator (APSIM) é conhecido por sua estrutura modular. Ele permite aos pesquisadores conectar diferentes módulos (solo, clima, cultura, manejo) para simular sistemas agrícolas complexos de forma flexível, sendo uma ferramenta poderosa para pesquisa e desenvolvimento.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-12">
+            <h2 class="text-3xl font-bold text-blue-800 mb-4 text-center">O Desafio da Precisão</h2>
+            <p class="text-lg text-center mb-8">Embora fundamentais, os modelos tradicionais enfrentam um dilema: o equilíbrio between a complexidade da simulação e a precisão da estimativa. Aumentar a complexidade nem sempre garantia previsões mais precisas, levando à busca por novas abordagens.</p>
+            <div class="bg-white rounded-lg shadow-md p-6 md:p-8">
+                <h3 class="text-2xl font-semibold text-blue-800 mb-4 text-center">Relação: Precisão vs. Complexidade</h3>
+                <p class="mb-6 text-center">Este gráfico conceitual mostra como os modelos evoluíram. Os modelos mais antigos (azul) estabeleceram uma base, mas os modelos mais novos (âmbar) conseguiram aumentar drasticamente a precisão ao gerenciar níveis de complexidade muito mais altos, impulsionados pelo poder computacional e pela inteligência artificial.</p>
+                <div class="chart-container">
+                    <canvas id="bubbleChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-12">
+            <h2 class="text-3xl font-bold text-blue-800 mb-4 text-center">A Nova Onda de Modelos Preditivos</h2>
+            <p class="text-lg text-center mb-8">A revolução digital trouxe novas ferramentas. Modelos modernos integram big data, aprendizado de máquina (Machine Learning) e sensores em tempo real para alcançar níveis de precisão antes impossíveis.</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-white rounded-lg shadow-md p-6 md:p-8 flex flex-col justify-center">
+                    <h3 class="text-2xl font-semibold text-blue-800 mb-4">Impulsionados por IA e Big Data</h3>
+                    <p class="mb-4">As novas abordagens não substituem totalmente os modelos antigos, mas os aprimoram ou os utilizam de formas inovadoras:</p>
+                    <ul class="list-disc list-inside space-y-2 text-lg">
+                        <li class="flex items-start">
+                            <span class="text-amber-500 font-bold mr-2">▶</span>
+                            <span><strong>Modelos Híbridos:</strong> Combinam a robustez dos modelos de processo (como DSSAT) com a capacidade de aprendizado de padrões da IA.</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-amber-500 font-bold mr-2">▶</span>
+                            <span><strong>Machine Learning (ML):</strong> Usam dados históricos de clima, solo e satélite para "aprender" padrões de produtividade sem simular cada processo biológico.</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-amber-500 font-bold mr-2">▶</span>
+                            <span><strong>Digital Twins (Gêmeos Digitais):</strong> Criam réplicas virtuais de talhões ou fazendas inteiras, atualizadas em tempo real com dados de sensores (IoT) para previsões ultra-localizadas.</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-md p-6 md:p-8">
+                    <h3 class="text-2xl font-semibold text-blue-800 mb-4 text-center">Comparação de Acurácia na Estimativa</h3>
+                    <p class="mb-6 text-center">A diferença no resultado final é clara. Enquanto os modelos tradicionais fornecem estimativas valiosas, os novos modelos baseados em IA/ML reduzem drasticamente a margem de erro, permitindo um planejamento muito mais confiável.</p>
+                    <div class="chart-container">
+                        <canvas id="barChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-12">
+            <h2 class="text-3xl font-bold text-blue-800 mb-4 text-center">Caso de Estudo: Previsão vs. Realidade</h2>
+            <p class="text-lg text-center mb-8">Vamos visualizar o impacto da precisão ao longo do tempo. Este gráfico compara a produtividade real de uma cultura (colheita efetiva) com as estimativas feitas por um modelo tradicional (DSSAT) e um novo modelo baseado em IA/ML.</p>
+            <div class="bg-white rounded-lg shadow-md p-6 md:p-8">
+                <h3 class="text-2xl font-semibold text-blue-800 mb-4 text-center">Estimativa de Produtividade ao Longo de uma Década (Sac/ha)</h3>
+                <p class="mb-6 text-center">Observe como a linha do "Modelo IA" (âmbar) segue de perto a "Produtividade Real" (azul escuro), corrigindo os desvios e capturando variações anuais que os modelos tradicionais (azul claro) podem superestimar ou subestimar.</p>
+                <div class="chart-container" style="max-width: 900px; height: 400px;">
+                    <canvas id="lineChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-12">
+            <h2 class="text-3xl font-bold text-blue-800 mb-4 text-center">O Futuro: Decisões em Tempo Real</h2>
+            <p class="text-lg text-center mb-8">A evolução continua. O futuro da modelagem agrícola está na integração total com a fazenda conectada, transformando dados brutos em ações imediatas e automatizadas.</p>
+            <div class="bg-white rounded-lg shadow-md p-6 md:p-8">
+                <h3 class="text-2xl font-semibold text-blue-800 mb-4 text-center">Fluxo de Dados da Agricultura de Precisão</h3>
+                <p class="mb-8 text-center">Este diagrama mostra como os dados fluem desde a coleta no campo até a decisão do gestor, um ciclo contínuo de otimização possibilitado pelos modelos modernos.</p>
+                <div class="flex flex-col md:flex-row justify-around items-center space-y-4 md:space-y-0 md:space-x-4">
+                    <div class="flow-box">
+                        <span class="text-3xl">📡</span>
+                        <h4 class="font-bold text-lg mt-2">1. Coleta de Dados</h4>
+                        <p class="text-sm">Sensores de solo, drones, satélites e dados climáticos em tempo real.</p>
+                    </div>
+                    <div class="flow-arrow transform md:rotate-0 rotate-90">→</div>
+                    <div class="flow-box">
+                        <span class="text-3xl">🧠</span>
+                        <h4 class="font-bold text-lg mt-2">2. Processamento e Modelo</h4>
+                        <p class="text-sm">O modelo de IA/ML ou Gêmeo Digital processa os dados e simula cenários futuros.</p>
+                    </div>
+                    <div class="flow-arrow transform md:rotate-0 rotate-90">→</div>
+                    <div class="flow-box">
+                        <span class="text-3xl">👨‍🌾</span>
+                        <h4 class="font-bold text-lg mt-2">3. Decisão e Ação</h4>
+                        <p class="text-sm">Insights acionáveis: "Aplicar X de irrigação no Talhão B" ou "Risco de fungo em 48h".</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="text-center mt-12 py-6 border-t border-blue-200">
+            <p class="text-blue-700">Infográfico SPA gerado como exemplo de visualização de dados sobre modelos agrícolas.</p>
+        </footer>
+
+    </div>
+
+    <script>
+        window.onload = function() {
+            const colorPrimary = '#1E40AF';
+            const colorSecondary = '#2563EB';
+            const colorAccent = '#F59E0B';
+            const colorGrid = '#E0E0E0';
+            const colorText = '#1E3A8A';
+
+            const tooltipTitleCallback = function(tooltipItems) {
+                const item = tooltipItems[0];
+                let label = item.chart.data.labels[item.dataIndex];
+                if (Array.isArray(label)) {
+                    return label.join(' ');
+                } else {
+                    return label;
+                }
+            };
+
+            function wrapLabel(label, maxWidth = 16) {
+                if (typeof label !== 'string' || label.length <= maxWidth) {
+                    return label;
+                }
+                const words = label.split(' ');
+                const lines = [];
+                let currentLine = '';
+
+                for (const word of words) {
+                    const testLine = currentLine + word + ' ';
+                    if (testLine.length > maxWidth && currentLine.length > 0) {
+                        lines.push(currentLine.trim());
+                        currentLine = word + ' ';
+                    } else {
+                        currentLine = testLine;
+                    }
+                }
+                lines.push(currentLine.trim());
+                return lines.filter(line => line.length > 0);
+            }
+
+            const bubbleCtx = document.getElementById('bubbleChart').getContext('2d');
+            new Chart(bubbleCtx, {
+                type: 'bubble',
+                data: {
+                    datasets: [{
+                        label: 'Modelos Fundamentais (MZA, DSSAT, APSIM)',
+                        data: [
+                            { x: 3, y: 5, r: 15 },
+                            { x: 4, y: 6, r: 15 },
+                            { x: 5, y: 5.5, r: 15 }
+                        ],
+                        backgroundColor: `${colorSecondary}80`,
+                        borderColor: colorSecondary,
+                    }, {
+                        label: 'Modelos Novos (IA/ML, Híbridos)',
+                        data: [
+                            { x: 8, y: 9, r: 20 },
+                            { x: 9, y: 8.5, r: 20 }
+                        ],
+                        backgroundColor: `${colorAccent}80`,
+                        borderColor: colorAccent,
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: {
+                            title: {
+                                display: true,
+                                text: 'Complexidade do Modelo',
+                                color: colorText,
+                                font: { size: 14 }
+                            },
+                            grid: { color: colorGrid },
+                            ticks: { color: colorText }
+                        },
+                        y: {
+                            title: {
+                                display: true,
+                                text: 'Precisão da Estimativa',
+                                color: colorText,
+                                font: { size: 14 }
+                            },
+                            grid: { color: colorGrid },
+                            ticks: { color: colorText }
+                        }
+                    },
+                    plugins: {
+                        tooltip: {
+                            callbacks: {
+                                title: (tooltipItems) => tooltipItems[0].dataset.label 
+                            }
+                        },
+                        legend: {
+                            position: 'bottom',
+                            labels: { color: colorText }
+                        }
+                    }
+                }
+            });
+
+            const barCtx = document.getElementById('barChart').getContext('2d');
+            const barLabels = ['MZA', 'DSSAT', 'APSIM', 'Novo Modelo IA/ML'].map(label => wrapLabel(label, 16));
+            
+            new Chart(barCtx, {
+                type: 'bar',
+                data: {
+                    labels: barLabels,
+                    datasets: [{
+                        label: 'Acurácia Média na Estimativa (%)',
+                        data: [75, 80, 82, 95],
+                        backgroundColor: [
+                            colorSecondary,
+                            colorSecondary,
+                            colorSecondary,
+                            colorAccent
+                        ],
+                        borderColor: [
+                            colorSecondary,
+                            colorSecondary,
+                            colorSecondary,
+                            colorAccent
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    indexAxis: 'y',
+                    scales: {
+                        x: {
+                            beginAtZero: true,
+                            max: 100,
+                            title: {
+                                display: true,
+                                text: 'Acurácia (%)',
+                                color: colorText
+                            },
+                            grid: { color: colorGrid },
+                            ticks: { color: colorText }
+                        },
+                        y: {
+                            grid: { display: false },
+                            ticks: { color: colorText }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            callbacks: {
+                                title: tooltipTitleCallback
+                            }
+                        }
+                    }
+                }
+            });
+
+            const lineCtx = document.getElementById('lineChart').getContext('2d');
+            const lineLabels = ['2015', '2016', '2017', '2018', '2019', '2020', '2021', '2022', '2023', '2024', '2025'];
+            
+            new Chart(lineCtx, {
+                type: 'line',
+                data: {
+                    labels: lineLabels,
+                    datasets: [{
+                        label: 'Produtividade Real',
+                        data: [100, 110, 105, 95, 120, 115, 125, 130, 122, 135, 140],
+                        borderColor: colorPrimary,
+                        backgroundColor: colorPrimary,
+                        borderWidth: 3,
+                        fill: false,
+                        tension: 0.1
+                    }, {
+                        label: 'Estimativa (Modelo IA)',
+                        data: [102, 109, 106, 97, 118, 116, 124, 129, 123, 133, 139],
+                        borderColor: colorAccent,
+                        backgroundColor: colorAccent,
+                        borderWidth: 2,
+                        borderDash: [5, 5],
+                        fill: false,
+                        tension: 0.1
+                    }, {
+                        label: 'Estimativa (Modelo DSSAT)',
+                        data: [90, 120, 95, 105, 100, 130, 110, 145, 115, 150, 155],
+                        borderColor: colorSecondary,
+                        backgroundColor: colorSecondary,
+                        borderWidth: 2,
+                        fill: false,
+                        tension: 0.1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: {
+                            title: {
+                                display: true,
+                                text: 'Ano',
+                                color: colorText
+                            },
+                            grid: { color: colorGrid },
+                            ticks: { color: colorText }
+                        },
+                        y: {
+                            title: {
+                                display: true,
+                                text: 'Produtividade (Sac/ha)',
+                                color: colorText
+                            },
+                            grid: { color: colorGrid },
+                            ticks: { color: colorText }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: { color: colorText }
+                        },
+                        tooltip: {
+                            mode: 'index',
+                            intersect: false,
+                            callbacks: {
+                                title: tooltipTitleCallback
+                            }
+                        }
+                    }
+                }
+            });
+        };
+    </script>
+</body>
+</html>
